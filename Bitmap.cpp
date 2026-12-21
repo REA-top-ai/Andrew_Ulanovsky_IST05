@@ -58,7 +58,12 @@ bool Bitmap::Load(const char* path)
                 return false;
             }
 
-            loaded[y * imageWidth + x] = {bgr[2], bgr[1], bgr[0]};
+            loaded[y * imageWidth + x] = {
+                bgr[2],
+                bgr[1],
+                bgr[0],
+                0.2126 * bgr[2] + 0.7152 * bgr[1] + 0.0722 * bgr[0]
+            };
         }
 
         file.ignore(padding);
@@ -72,6 +77,7 @@ bool Bitmap::Load(const char* path)
     width = imageWidth;
     height = imageHeight;
     pixels = loaded;
+
     cout << "Заголовок BMP:\n";
     cout << "Сигнатура: " << header[0] << header[1] << '\n';
 
@@ -101,6 +107,7 @@ bool Bitmap::Load(const char* path)
     cout << "Использовано цветов: " << value << '\n';
     memcpy(&value, header + 50, 4);
     cout << "Важных цветов: " << value << '\n';
+
     return true;
 }
 
